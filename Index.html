@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Singular Studio · Tu Proyecto</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Montserrat',sans-serif;background:#F5F2EE;color:#1a1a1a;min-height:100vh;}
+
+.header{background:#0A0A0A;padding:28px 20px 24px;text-align:center;}
+.logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:white;}
+.logo-dot{color:#B8975A;}
+.logo-sub{font-size:8px;letter-spacing:3px;color:#444;margin-top:4px;text-transform:uppercase;}
+.header-tag{display:inline-block;background:rgba(184,151,90,0.15);border:0.5px solid #B8975A;border-radius:20px;padding:6px 14px;font-size:10px;color:#B8975A;font-weight:600;letter-spacing:1px;margin-top:14px;}
+
+.steps-bar{background:#0A0A0A;padding:0 20px 16px;display:flex;align-items:center;justify-content:center;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.step-circle{width:28px;height:28px;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#444;transition:all 0.3s;}
+.step-circle.done{background:#B8975A;border-color:#B8975A;color:black;}
+.step-circle.current{background:transparent;border-color:#B8975A;color:#B8975A;}
+.step-label{font-size:8px;letter-spacing:0.5px;color:#444;text-align:center;}
+.step-label.current{color:#B8975A;}
+.step-line{flex:1;height:1px;background:#222;margin-bottom:12px;max-width:30px;}
+.step-line.done{background:#B8975A;}
+
+.body{padding:20px 16px 80px;}
+.progress-bar{height:3px;background:#E0D9D0;border-radius:2px;margin-bottom:20px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#B8975A,#D4B37A);border-radius:2px;transition:width 0.4s ease;}
+
+.block{background:#FFFFFF;border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid #EDE6DC;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.block-title{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#B8975A;text-transform:uppercase;margin-bottom:14px;}
+
+.fl{font-size:10px;font-weight:600;letter-spacing:1px;color:#8a6a30;text-transform:uppercase;margin-bottom:6px;display:block;}
+.fi{width:100%;background:#FAFAF8;border:1px solid #E8E0D8;border-radius:10px;padding:12px 14px;color:#1a1a1a;font-size:14px;font-family:'Montserrat',sans-serif;outline:none;margin-bottom:14px;transition:border 0.2s;}
+.fi:focus{border-color:#B8975A;box-shadow:0 0 0 3px rgba(184,151,90,0.1);}
+.fi::placeholder{color:#CCC;}
+textarea.fi{resize:vertical;min-height:80px;}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.chip{background:#F5F0EA;border:1px solid #E0D9D0;border-radius:20px;padding:8px 14px;font-size:11px;color:#999;cursor:pointer;transition:all 0.2s;font-family:'Montserrat',sans-serif;user-select:none;}
+.chip.on{background:#FBF7EF;border-color:#B8975A;color:#7a5e28;font-weight:600;}
+
+.info-card{background:#FBF7EF;border:1px solid #E8D9B8;border-radius:12px;padding:14px;margin-bottom:14px;}
+.info-icon{font-size:16px;margin-bottom:6px;}
+.info-title{font-size:12px;font-weight:700;color:#7a5e28;margin-bottom:6px;}
+.info-text{font-size:11px;color:#8a7a60;line-height:1.7;}
+.info-text strong{color:#7a5e28;}
+
+.service-card{border:1px solid #E0D9D0;border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;background:#FAFAF8;}
+.service-card.on{background:#FBF7EF;border-color:#B8975A;}
+.service-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.service-name{font-size:13px;font-weight:700;color:#1a1a1a;}
+.service-card.on .service-name{color:#7a5e28;}
+.service-price-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.service-price{font-size:18px;font-weight:700;color:#B8975A;font-family:'Cormorant Garamond',serif;}
+.service-check{width:22px;height:22px;border-radius:50%;border:1.5px solid #D0C8BC;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:all 0.2s;}
+.service-card.on .service-check{background:#B8975A;border-color:#B8975A;color:black;}
+.service-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:1px;color:#B8975A;background:rgba(184,151,90,0.1);border:0.5px solid #E8D9B8;padding:2px 8px;border-radius:20px;margin-bottom:6px;}
+.service-desc{font-size:11px;color:#999;line-height:1.5;}
+.service-includes{margin-top:10px;padding-top:10px;border-top:1px solid #EDE6DC;}
+.inc-row{font-size:10px;color:#aaa;padding:3px 0;display:flex;gap:6px;}
+.inc-dot{color:#B8975A;flex-shrink:0;}
+.service-note{font-size:10px;color:#B8975A;font-style:italic;margin-top:6px;}
+
+.promo-banner{background:#0A0A0A;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.pb-title{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#B8975A;text-transform:uppercase;margin-bottom:8px;}
+.pb-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid #1e1e1e;}
+.pb-row:last-child{border-bottom:none;}
+.pb-label{font-size:11px;color:#888;}
+.pb-val{font-size:11px;color:#B8975A;font-weight:700;}
+
+.live-price{background:#0A0A0A;border-radius:14px;padding:16px;margin-bottom:14px;}
+.lp-title{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase;margin-bottom:10px;}
+.lp-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid #1e1e1e;}
+.lp-row:last-of-type{border-bottom:none;}
+.lp-label{font-size:11px;color:#888;}
+.lp-val{font-size:11px;color:white;font-weight:600;}
+.lp-total{display:flex;justify-content:space-between;align-items:center;background:#B8975A;border-radius:10px;padding:14px;margin-top:12px;}
+.lp-total-label{font-size:11px;font-weight:700;color:black;text-transform:uppercase;}
+.lp-total-amount{font-size:26px;font-weight:700;color:black;font-family:'Cormorant Garamond',serif;}
+
+.garantia{background:#FBF7EF;border:1px solid #E8D9B8;border-radius:12px;padding:14px;margin-bottom:14px;text-align:center;}
+.g-title{font-size:12px;font-weight:700;color:#7a5e28;margin-bottom:4px;}
+.g-sub{font-size:11px;color:#aaa;line-height:1.5;}
+
+.pago-opciones{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.pago-option{border:1px solid #E0D9D0;border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;background:#FAFAF8;}
+.pago-option.on{background:#FBF7EF;border-color:#B8975A;}
+.pago-option-header{display:flex;justify-content:space-between;align-items:center;}
+.pago-name{font-size:13px;font-weight:600;color:#1a1a1a;}
+.pago-option.on .pago-name{color:#7a5e28;}
+.pago-desc{font-size:11px;color:#999;margin-top:4px;line-height:1.4;}
+.pago-check{width:20px;height:20px;border-radius:50%;border:1.5px solid #D0C8BC;flex-shrink:0;transition:all 0.2s;}
+.pago-option.on .pago-check{background:#B8975A;border-color:#B8975A;}
+
+.bizum-info{background:#1a1a0a;border:1px solid #B8975A;border-radius:12px;padding:16px;margin-bottom:14px;display:none;}
+.bizum-title{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#B8975A;text-transform:uppercase;margin-bottom:10px;}
+.bizum-number{font-size:32px;font-weight:700;color:white;font-family:'Cormorant Garamond',serif;text-align:center;margin:12px 0;letter-spacing:2px;}
+.bizum-steps{display:flex;flex-direction:column;gap:8px;}
+.bizum-step{display:flex;gap:10px;align-items:flex-start;}
+.bizum-step-num{width:22px;height:22px;border-radius:50%;background:#B8975A;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:black;flex-shrink:0;}
+.bizum-step-text{font-size:12px;color:#aaa;line-height:1.4;}
+
+.contrato-info{background:#EEF3FF;border:1px solid #B5D4F4;border-radius:12px;padding:14px;margin-bottom:14px;}
+.ci-title{font-size:11px;font-weight:700;color:#185FA5;margin-bottom:6px;}
+.ci-text{font-size:11px;color:#444;line-height:1.6;}
+
+.resumen-card{background:#0A0A0A;border-radius:16px;padding:20px;margin-bottom:14px;}
+.resumen-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #1e1e1e;}
+.resumen-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:white;}
+.resumen-ref{font-size:10px;color:#555;text-align:right;}
+.resumen-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid #1a1a1a;}
+.resumen-row:last-of-type{border-bottom:none;}
+.resumen-label{font-size:11px;color:#666;}
+.resumen-value{font-size:11px;color:white;font-weight:500;text-align:right;max-width:55%;}
+.resumen-total{display:flex;justify-content:space-between;background:#B8975A;border-radius:10px;padding:14px;margin-top:14px;}
+.resumen-total-label{font-size:12px;font-weight:700;color:black;}
+.resumen-total-amount{font-size:24px;font-weight:700;color:black;font-family:'Cormorant Garamond',serif;}
+.resumen-pago{background:#141414;border-radius:10px;padding:12px;margin-top:8px;}
+.resumen-pago-row{display:flex;justify-content:space-between;padding:5px 0;font-size:11px;border-bottom:0.5px solid #1e1e1e;}
+.resumen-pago-row:last-child{border-bottom:none;}
+.resumen-pago-label{color:#666;}
+.resumen-pago-value{color:#B8975A;font-weight:600;}
+.resumen-nota{font-size:10px;color:#444;text-align:center;margin-top:10px;line-height:1.5;}
+
+.btn-primary{width:100%;background:#B8975A;border:none;border-radius:12px;padding:16px;color:black;font-size:14px;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;letter-spacing:0.5px;transition:opacity 0.2s;}
+.btn-primary:active{opacity:0.85;}
+.btn-outline{width:100%;background:transparent;border:1px solid #C8B990;border-radius:12px;padding:13px;color:#8a6a30;font-size:12px;font-weight:600;font-family:'Montserrat',sans-serif;cursor:pointer;margin-top:8px;}
+.whatsapp-btn{width:100%;background:#25D366;border:none;border-radius:12px;padding:16px;color:white;font-size:14px;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;}
+
+.step-view{display:none;}
+.step-view.active{display:block;}
+
+.timeline-bar{background:#0A0A0A;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.tl-title{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase;margin-bottom:10px;}
+.tl-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:0.5px solid #1e1e1e;}
+.tl-row:last-child{border-bottom:none;}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:#B8975A;flex-shrink:0;}
+.tl-label{font-size:11px;color:#888;flex:1;}
+.tl-days{font-size:11px;color:#B8975A;font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Snglr<span class="logo-dot">.</span> Studio</div>
+  <div class="logo-sub">Singular United Studio · Denia, Alicante</div>
+  <div class="header-tag">Ficha de proyecto · Rellena y reserva tu fecha</div>
+</div>
+
+<div class="steps-bar">
+  <div class="step-item"><div class="step-circle current" id="sc1">1</div><div class="step-label current" id="sl1">Tú</div></div>
+  <div class="step-line" id="line1"></div>
+  <div class="step-item"><div class="step-circle" id="sc2">2</div><div class="step-label" id="sl2">Proyecto</div></div>
+  <div class="step-line" id="line2"></div>
+  <div class="step-item"><div class="step-circle" id="sc3">3</div><div class="step-label" id="sl3">Reserva</div></div>
+  <div class="step-line" id="line3"></div>
+  <div class="step-item"><div class="step-circle" id="sc4">4</div><div class="step-label" id="sl4">Confirmar</div></div>
+</div>
+
+<div class="body">
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:25%;"></div></div>
+
+<!-- ══ PASO 1 ══ -->
+<div id="step1" class="step-view active">
+
+  <div class="info-card">
+    <div class="info-icon">🎙</div>
+    <div class="info-title">Bienvenido a Singular Studio</div>
+    <div class="info-text">Rellena esta ficha en 2 minutos. Con ella podemos preparar tu sesión antes de que llegues, y tú llegas sabiendo exactamente qué va a pasar.<br><br><strong>Todo proyecto incluye un contrato</strong> que protege tanto tu trabajo como el nuestro. Nada de sorpresas.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Sobre ti</div>
+    <label class="fl">Tu nombre artístico *</label>
+    <input type="text" class="fi" id="a-nombre" placeholder="¿Cómo te llaman?">
+    <label class="fl">Tu teléfono *</label>
+    <input type="tel" class="fi" id="a-tel" placeholder="+34 6XX XXX XXX">
+    <label class="fl">Instagram / Redes</label>
+    <input type="text" class="fi" id="a-ig" placeholder="@..." style="margin-bottom:0;">
+  </div>
+
+  <div class="block">
+    <div class="block-title">Tu música</div>
+    <label class="fl">¿Qué estilo hace tu música?</label>
+    <input type="text" class="fi" id="a-estilo" placeholder="Pop, urban, acústico, gospel, rock...">
+    <label class="fl">Instrumentos de tu proyecto</label>
+    <div style="font-size:10px;color:#aaa;margin-bottom:8px;font-style:italic;">Selecciona lo que hay en tu canción — el precio no cambia por cuántos elijas.</div>
+    <div class="chips">
+      <div class="chip" onclick="this.classList.toggle('on')">Voz</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Guitarra</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Piano</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Cajón</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Bajo</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Batería</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Coros</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Solo base</div>
+    </div>
+    <label class="fl">¿Con qué cuentas ahora mismo?</label>
+    <div class="chips" style="margin-bottom:0;">
+      <div class="chip" onclick="this.classList.toggle('on')">Solo idea</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Notas de voz</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Demo en casa</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Letra escrita</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Instrumental lista</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Grabado sin mezclar</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goStep(2)">Siguiente →</button>
+</div>
+
+<!-- ══ PASO 2 ══ -->
+<div id="step2" class="step-view">
+
+  <div class="info-card">
+    <div class="info-title">¿Preguntas silenciosas?</div>
+    <div class="info-text">
+      <strong>¿Cuánto tiempo dura el proceso?</strong> De inicio a fin entre 10 y 15 días laborables según los servicios. Te damos el estimado exacto al confirmar tu proyecto.<br><br>
+      <strong>¿Necesito saber de producción?</strong> No. Tú traes la idea — nosotros la dirección y el resultado.<br><br>
+      <strong>¿Hay un contrato?</strong> Sí, siempre. Protege tu canción y define claramente qué incluye cada servicio.<br><br>
+      <strong>¿Qué pasa si no me convence?</strong> Si después de la primera sesión no te convence cómo trabajamos, te devolvemos la reserva. Sin preguntas.
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">¿Qué necesita tu proyecto?</div>
+
+    <div class="service-card" onclick="toggleService(this,'produccion',110)">
+      <div class="service-top">
+        <div>
+          <div class="service-tag">PRE-PRODUCCIÓN + PRODUCCIÓN</div>
+          <div class="service-name">Producción musical</div>
+        </div>
+        <div class="service-price-wrap">
+          <div class="service-price">110€</div>
+          <div class="service-check" id="check-produccion">✓</div>
+        </div>
+      </div>
+      <div class="service-desc">Construimos la base de tu canción desde cero. Beat, arreglos, dirección del sonido y el mood del tema.</div>
+      <div class="service-includes">
+        <div class="inc-row"><span class="inc-dot">·</span>Sesión de dirección del proyecto incluida</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Producción de base completa</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Arreglos de instrumentos del tema</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Revisiones hasta que encaje al 100%</div>
+      </div>
+      <div class="service-note">Con músicos de sesión: precio a consultar según proyecto</div>
+    </div>
+
+    <div class="service-card" onclick="toggleService(this,'grabacion',60)">
+      <div class="service-top">
+        <div>
+          <div class="service-tag">GRABACIÓN</div>
+          <div class="service-name">Grabación profesional</div>
+        </div>
+        <div class="service-price-wrap">
+          <div class="service-price">60€</div>
+          <div class="service-check" id="check-grabacion">✓</div>
+        </div>
+      </div>
+      <div class="service-desc">Sin límite de tomas. Grabamos hasta tener la interpretación correcta — aquí no se cobra por hora.</div>
+      <div class="service-includes">
+        <div class="inc-row"><span class="inc-dot">·</span>Cadena de señal de referencia profesional</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Shure SM7B · Apollo Twin UA · UA 1176AE</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Dirección vocal en sesión</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Tomas ilimitadas hasta el resultado correcto</div>
+      </div>
+      <div class="service-note">Sin cadena profesional no hay resultado profesional — esta etapa lo cambia todo</div>
+    </div>
+
+    <div class="service-card" onclick="toggleService(this,'mezcla',90)">
+      <div class="service-top">
+        <div>
+          <div class="service-tag">MEZCLA</div>
+          <div class="service-name">Mezcla profesional</div>
+        </div>
+        <div class="service-price-wrap">
+          <div class="service-price">90€</div>
+          <div class="service-check" id="check-mezcla">✓</div>
+        </div>
+      </div>
+      <div class="service-desc">El proceso que hace que tu canción suene cohesionada, con profundidad y presencia real.</div>
+      <div class="service-includes">
+        <div class="inc-row"><span class="inc-dot">·</span>Edición y comping de voces</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Pre-mezcla y organización de pistas</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Balance, dinámica y espacio 3D</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Procesado de efectos y automatizaciones</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Referencia profesional del género</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Hasta 2 rondas de revisión incluidas</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleService(this,'master',40)">
+      <div class="service-top">
+        <div>
+          <div class="service-tag">MASTER</div>
+          <div class="service-name">Masterización</div>
+        </div>
+        <div class="service-price-wrap">
+          <div class="service-price">40€</div>
+          <div class="service-check" id="check-master">✓</div>
+        </div>
+      </div>
+      <div class="service-desc">El acabado final que hace que tu canción compita a nivel de lo que escuchas en plataformas.</div>
+      <div class="service-includes">
+        <div class="inc-row"><span class="inc-dot">·</span>Masterización optimizada para streaming</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Normalización a -14 LUFS (Spotify, Apple Music)</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Entrega WAV 44.1kHz / 16bit</div>
+        <div class="inc-row"><span class="inc-dot">·</span>MP3 320kbps para redes sociales</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Guía de lanzamiento en plataformas incluida</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleService(this,'desarrollo',150)">
+      <div class="service-top">
+        <div>
+          <div class="service-tag">DESARROLLO ARTÍSTICO</div>
+          <div class="service-name">Acompañamiento de carrera</div>
+        </div>
+        <div class="service-price-wrap">
+          <div class="service-price">150€</div>
+          <div class="service-check" id="check-desarrollo">✓</div>
+        </div>
+      </div>
+      <div class="service-desc">Para artistas que quieren construir algo más que una canción — una dirección, una identidad y un camino claro.</div>
+      <div class="service-includes">
+        <div class="inc-row"><span class="inc-dot">·</span>Sesiones de estrategia de carrera</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Definición de identidad sonora y visual</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Plan de lanzamiento y crecimiento</div>
+        <div class="inc-row"><span class="inc-dot">·</span>Mentoría durante el proyecto</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">¿Cuántas canciones?</div>
+    <div class="chips" id="songs-chips">
+      <div class="chip" onclick="selectSongs(this,1)">1 canción</div>
+      <div class="chip" onclick="selectSongs(this,2)">2 canciones</div>
+      <div class="chip" onclick="selectSongs(this,3)">3 canciones</div>
+      <div class="chip" onclick="selectSongs(this,0)">EP / LP — lo vemos juntos</div>
+    </div>
+    <div class="promo-banner">
+      <div class="pb-title">A más canciones, mejor precio</div>
+      <div class="pb-row"><span class="pb-label">1 canción</span><span class="pb-val">Precio estándar</span></div>
+      <div class="pb-row"><span class="pb-label">2 canciones</span><span class="pb-val">5% descuento</span></div>
+      <div class="pb-row"><span class="pb-label">3 canciones</span><span class="pb-val">10% descuento</span></div>
+      <div class="pb-row"><span class="pb-label">EP o LP completo</span><span class="pb-val">Reunión de planificación · precio especial</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Objetivo y referencias</div>
+    <label class="fl">¿Qué quieres conseguir?</label>
+    <div class="chips">
+      <div class="chip" onclick="this.classList.toggle('on')">Publicar en Spotify</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Crecer en Instagram</div>
+      <div class="chip" onclick="this.classList.toggle('on')">TikTok</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Demo profesional</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Construir comunidad</div>
+      <div class="chip" onclick="this.classList.toggle('on')">Evento / Actuación</div>
+    </div>
+    <label class="fl">Cuéntanos tu idea o referencias</label>
+    <textarea class="fi" id="a-idea" placeholder="Artistas que te gustan, cómo imaginas el sonido, lo que tienes en mente..." style="margin-bottom:0;"></textarea>
+  </div>
+
+  <div class="live-price">
+    <div class="lp-title">Tu presupuesto estimado</div>
+    <div id="lp-rows"><div class="lp-row"><span class="lp-label">Selecciona servicios arriba</span><span class="lp-val">—</span></div></div>
+    <div class="lp-total">
+      <span class="lp-total-label">Total</span>
+      <span class="lp-total-amount" id="lp-total">0€</span>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goStep(3)">Siguiente → Reservar fecha</button>
+  <button class="btn-outline" onclick="goStep(1)">← Volver</button>
+</div>
+
+<!-- ══ PASO 3 ══ -->
+<div id="step3" class="step-view">
+
+  <div class="block">
+    <div class="block-title">¿Cuándo quieres arrancar?</div>
+    <label class="fl">Fecha preferida de sesión *</label>
+    <input type="date" class="fi" id="a-fecha">
+    <label class="fl">Hora preferida</label>
+    <input type="time" class="fi" id="a-hora" style="margin-bottom:0;">
+  </div>
+
+  <div class="timeline-bar">
+    <div class="tl-title">Tiempo estimado del proceso</div>
+    <div class="tl-row"><div class="tl-dot"></div><span class="tl-label">Pre-producción y dirección</span><span class="tl-days">2-3 días</span></div>
+    <div class="tl-row"><div class="tl-dot"></div><span class="tl-label">Producción y grabación</span><span class="tl-days">1-2 días</span></div>
+    <div class="tl-row"><div class="tl-dot"></div><span class="tl-label">Mezcla y revisiones</span><span class="tl-days">3-5 días</span></div>
+    <div class="tl-row"><div class="tl-dot"></div><span class="tl-label">Master y entrega final</span><span class="tl-days">1-2 días</span></div>
+    <div class="tl-row" style="border-bottom:none;margin-top:4px;">
+      <div class="tl-dot" style="background:#D4B37A;"></div>
+      <span class="tl-label" style="color:#B8975A;font-weight:600;">Total de inicio a fin</span>
+      <span class="tl-days" style="color:#D4B37A;">10-15 días lab.</span>
+    </div>
+  </div>
+
+  <div class="block" style="background:#FBF7EF;border-color:#E8D9B8;">
+    <div class="block-title">¿Por qué reservar?</div>
+    <div style="font-size:12px;color:#7a5e28;line-height:1.8;">
+      La reserva del <strong>50%</strong> hace dos cosas:<br><br>
+      <strong>1. Bloquea tu fecha</strong> — ese día y hora queda reservado exclusivamente para ti.<br><br>
+      <strong>2. Activa la preparación</strong> — antes de que llegues ya tenemos el sonido pensado, las referencias analizadas y la sesión preparada. Eso marca la diferencia en el resultado.<br><br>
+      El <strong>50% restante</strong> se paga al entregar la canción terminada. Si el proyecto es grande podemos dividirlo en dos pagos — consúltanos.
+    </div>
+  </div>
+
+  <div class="contrato-info">
+    <div class="ci-title">📋 Contrato incluido en todos los proyectos</div>
+    <div class="ci-text">Antes de arrancar recibirás un contrato que define exactamente qué incluye el proyecto, los plazos, las revisiones y la propiedad de tu canción. Tu música es tuya al 100% desde el primer pago.</div>
+  </div>
+
+  <div class="garantia">
+    <div class="g-title">Carpeta Singular — preparación para tu sesión</div>
+    <div class="g-sub">Al confirmar recibirás una guía personalizada con cómo prepararte para cada fase — grabación, producción y mezcla. Llegarás sabiendo exactamente qué hacer para sacar lo mejor de cada sesión.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">¿Cómo prefieres pagar la reserva?</div>
+    <div class="pago-opciones">
+      <div class="pago-option" onclick="selectPago(this,'bizum')" id="pago-bizum">
+        <div class="pago-option-header">
+          <div><div class="pago-name">Bizum</div><div class="pago-desc">Inmediato y sin comisiones. La opción más rápida.</div></div>
+          <div class="pago-check"></div>
+        </div>
+      </div>
+      <div class="pago-option" onclick="selectPago(this,'transferencia')" id="pago-transferencia">
+        <div class="pago-option-header">
+          <div><div class="pago-name">Transferencia bancaria</div><div class="pago-desc">Te paso los datos por WhatsApp al confirmar.</div></div>
+          <div class="pago-check"></div>
+        </div>
+      </div>
+      <div class="pago-option" onclick="selectPago(this,'efectivo')" id="pago-efectivo">
+        <div class="pago-option-header">
+          <div><div class="pago-name">Efectivo en el estudio</div><div class="pago-desc">Solo si la sesión es en los próximos 3 días. Requiere confirmación previa.</div></div>
+          <div class="pago-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bizum-info" id="bizum-info">
+      <div class="bizum-title">Instrucciones Bizum</div>
+      <div class="bizum-number">615 408 155</div>
+      <div class="bizum-steps">
+        <div class="bizum-step"><div class="bizum-step-num">1</div><div class="bizum-step-text">Abre tu app bancaria y busca <strong style="color:white;">Bizum</strong></div></div>
+        <div class="bizum-step"><div class="bizum-step-num">2</div><div class="bizum-step-text">Envía <strong style="color:#B8975A;" id="bizum-amount">0€</strong> al número <strong style="color:white;">615 408 155</strong> (José Funes)</div></div>
+        <div class="bizum-step"><div class="bizum-step-num">3</div><div class="bizum-step-text">En el concepto escribe: <strong style="color:white;">Reserva Singular + tu nombre artístico</strong></div></div>
+        <div class="bizum-step"><div class="bizum-step-num">4</div><div class="bizum-step-text">Al confirmar este formulario José recibe tu ficha completa y te confirma la fecha en menos de 24h</div></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goStep(4)">Ver mi resumen y confirmar →</button>
+  <button class="btn-outline" onclick="goStep(2)">← Volver</button>
+</div>
+
+<!-- ══ PASO 4 ══ -->
+<div id="step4" class="step-view">
+
+  <div class="resumen-card">
+    <div class="resumen-header">
+      <div class="resumen-logo">Snglr<span style="color:#B8975A;">.</span> Studio</div>
+      <div class="resumen-ref">
+        <div style="font-size:9px;color:#444;letter-spacing:1px;">FICHA DE PROYECTO</div>
+        <div style="font-size:11px;color:#B8975A;margin-top:2px;" id="ref-num">SS-2026-XXX</div>
+      </div>
+    </div>
+    <div id="resumen-rows"></div>
+    <div class="resumen-total">
+      <span class="resumen-total-label">Total proyecto</span>
+      <span class="resumen-total-amount" id="r-total">0€</span>
+    </div>
+    <div class="resumen-pago">
+      <div class="resumen-pago-row"><span class="resumen-pago-label">Reserva ahora (50%)</span><span class="resumen-pago-value" id="r-senal">0€</span></div>
+      <div class="resumen-pago-row"><span class="resumen-pago-label">Al entregar (50%)</span><span class="resumen-pago-value" id="r-resto">0€</span></div>
+      <div class="resumen-pago-row" id="pago-fraccionado-row" style="display:none;"><span class="resumen-pago-label">Opción fraccionado (25%+25%)</span><span class="resumen-pago-value" id="r-fraccionado">Consúltanos</span></div>
+    </div>
+    <div class="resumen-nota">Singular Studio garantiza el resultado. Si después de la primera sesión no te convence cómo trabajamos, se devuelve la reserva íntegra. Todo proyecto incluye contrato.</div>
+  </div>
+
+  <div class="garantia">
+    <div class="g-title">📸 Haz una captura de pantalla</div>
+    <div class="g-sub">Este resumen es tu comprobante. Guárdalo antes de confirmar.</div>
+  </div>
+
+  <button class="whatsapp-btn" onclick="sendWhatsApp()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.115 1.524 5.843L.057 23.994l6.305-1.649A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 01-5.001-1.371l-.36-.214-3.733.977.997-3.645-.234-.374A9.787 9.787 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill-rule="evenodd"/></svg>
+    Confirmar y enviar a José
+  </button>
+  <div style="text-align:center;font-size:10px;color:#aaa;margin-top:8px;line-height:1.5;">Se abrirá WhatsApp con tu ficha completa.<br>José te confirma la fecha en menos de 24h.</div>
+  <button class="btn-outline" onclick="goStep(3)">← Revisar</button>
+</div>
+
+</div>
+
+<script>
+const JOSE='34615408155';
+const state={servicios:{},canciones:1,pagoMethod:''};
+const snames={produccion:'Producción musical',grabacion:'Grabación profesional',mezcla:'Mezcla profesional',master:'Masterización',desarrollo:'Desarrollo artístico'};
+const DISC={1:1,2:0.95,3:0.90};
+
+function getBase(){return Object.values(state.servicios).reduce((a,b)=>a+b,0);}
+function getDiscount(){return DISC[state.canciones]||1;}
+function getTotal(){
+  const songs=state.canciones>0?state.canciones:1;
+  return Math.round(getBase()*songs*getDiscount());
+}
+
+function toggleService(card,key,price){
+  card.classList.toggle('on');
+  const ch=document.getElementById('check-'+key);
+  if(card.classList.contains('on')){state.servicios[key]=price;if(ch){ch.style.background='#B8975A';ch.style.borderColor='#B8975A';ch.style.color='black';}}
+  else{delete state.servicios[key];if(ch){ch.style.background='';ch.style.borderColor='#D0C8BC';ch.style.color='transparent';}}
+  updateLive();
+}
+
+function selectSongs(el,n){
+  document.querySelectorAll('#songs-chips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  state.canciones=n;
+  updateLive();
+}
+
+function updateLive(){
+  const rows=document.getElementById('lp-rows');
+  const total=getTotal();
+  const songs=state.canciones>0?state.canciones:1;
+  const disc=getDiscount();
+  document.getElementById('lp-total').textContent=total+'€';
+  document.getElementById('bizum-amount').textContent=Math.round(total/2)+'€';
+  if(Object.keys(state.servicios).length===0){
+    rows.innerHTML='<div class="lp-row"><span class="lp-label">Selecciona servicios arriba</span><span class="lp-val">—</span></div>';return;
+  }
+  rows.innerHTML=Object.entries(state.servicios).map(([k,v])=>
+    `<div class="lp-row"><span class="lp-label">${snames[k]}</span><span class="lp-val">${v}€</span></div>`
+  ).join('');
+  if(songs>1)rows.innerHTML+=`<div class="lp-row"><span class="lp-label">× ${songs} canciones${disc<1?' ('+Math.round((1-disc)*100)+'% dto)':''}</span><span class="lp-val"></span></div>`;
+}
+
+function selectPago(el,method){
+  document.querySelectorAll('.pago-option').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  state.pagoMethod=method;
+  document.getElementById('bizum-info').style.display=method==='bizum'?'block':'none';
+}
+
+function goStep(n){
+  if(n===2){
+    const nombre=document.getElementById('a-nombre').value.trim();
+    const tel=document.getElementById('a-tel').value.trim();
+    if(!nombre||!tel){alert('Por favor rellena tu nombre y teléfono para continuar.');return;}
+  }
+  if(n===4)buildResumen();
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('step'+i).classList.toggle('active',i===n);
+    const sc=document.getElementById('sc'+i);
+    const sl=document.getElementById('sl'+i);
+    if(i<n){sc.className='step-circle done';sc.textContent='✓';sl.className='step-label';}
+    else if(i===n){sc.className='step-circle current';sc.textContent=i;sl.className='step-label current';}
+    else{sc.className='step-circle';sc.textContent=i;sl.className='step-label';}
+    if(document.getElementById('line'+i)){
+      document.getElementById('line'+i).classList.toggle('done',i<n);
+    }
+  });
+  document.getElementById('progress').style.width=(n*25)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildResumen(){
+  const nombre=document.getElementById('a-nombre').value||'—';
+  const tel=document.getElementById('a-tel').value||'—';
+  const ig=document.getElementById('a-ig').value||'—';
+  const estilo=document.getElementById('a-estilo').value||'—';
+  const fecha=document.getElementById('a-fecha').value;
+  const hora=document.getElementById('a-hora').value;
+  const fechaFmt=fecha?new Date(fecha+'T00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'Por confirmar';
+  const pagoL={bizum:'Bizum ✅',transferencia:'Transferencia bancaria',efectivo:'Efectivo en el estudio'};
+  const total=getTotal();
+  const senal=Math.round(total/2);
+  const songs=state.canciones>0?state.canciones+' canción(es)':'EP/LP · por definir';
+  const servList=Object.keys(state.servicios).map(k=>snames[k]).join(' + ')||'Por definir';
+  const ref='SS-'+new Date().getFullYear()+'-'+Math.floor(Math.random()*900+100);
+  document.getElementById('ref-num').textContent=ref;
+
+  const rows=[
+    ['Artista',nombre],['Teléfono',tel],['Instagram',ig],
+    ['Estilo',estilo],['Servicios',servList],
+    ['Canciones',songs],
+    ['Fecha sesión',fechaFmt+(hora?' · '+hora:'')],
+    ['Forma de pago',pagoL[state.pagoMethod]||'Por confirmar'],
+    ['Tiempo estimado','10-15 días laborables'],
+  ];
+  document.getElementById('resumen-rows').innerHTML=rows.map(([l,v])=>
+    `<div class="resumen-row"><span class="resumen-label">${l}</span><span class="resumen-value">${v}</span></div>`
+  ).join('');
+  document.getElementById('r-total').textContent=total+'€';
+  document.getElementById('r-senal').textContent=senal+'€';
+  document.getElementById('r-resto').textContent=senal+'€';
+  if(total>=200){
+    document.getElementById('pago-fraccionado-row').style.display='flex';
+    document.getElementById('r-fraccionado').textContent=Math.round(total*0.25)+'€ + '+Math.round(total*0.25)+'€';
+  }
+}
+
+function sendWhatsApp(){
+  const nombre=document.getElementById('a-nombre').value||'Artista';
+  const tel=document.getElementById('a-tel').value||'—';
+  const ig=document.getElementById('a-ig').value||'—';
+  const estilo=document.getElementById('a-estilo').value||'—';
+  const idea=document.getElementById('a-idea').value||'—';
+  const fecha=document.getElementById('a-fecha').value;
+  const hora=document.getElementById('a-hora').value;
+  const fechaFmt=fecha?new Date(fecha+'T00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'Por confirmar';
+  const pagoL={bizum:'Bizum ✅',transferencia:'Transferencia bancaria',efectivo:'Efectivo en el estudio'};
+  const inst=[...document.querySelectorAll('#step1 .chips .chip.on')].map(c=>c.textContent).join(', ')||'No especificado';
+  const material=[...document.querySelectorAll('#step1 .chips ~ .chips .chip.on')].map(c=>c.textContent).join(', ')||'No especificado';
+  const obj=[...document.querySelectorAll('#step2 .block:last-child .chips .chip.on')].map(c=>c.textContent).join(', ')||'No especificado';
+  const total=getTotal();
+  const senal=Math.round(total/2);
+  const servLines=Object.entries(state.servicios).map(([k,v])=>`   ${snames[k]}: ${v}€`).join('\n')||'   Por definir';
+  const songs=state.canciones>0?state.canciones+' canción(es)':'EP/LP por definir';
+  const disc=getDiscount();
+  const ref=document.getElementById('ref-num').textContent;
+
+  const msg=`🎙 NUEVA FICHA — ${ref}
+
+━━━━━━━━━━━━━━━━━━━
+👤 ARTISTA
+━━━━━━━━━━━━━━━━━━━
+Nombre: ${nombre}
+Teléfono: ${tel}
+Instagram: ${ig}
+Estilo: ${estilo}
+
+━━━━━━━━━━━━━━━━━━━
+🎵 EL PROYECTO
+━━━━━━━━━━━━━━━━━━━
+Instrumentos: ${inst}
+Material disponible: ${material}
+Objetivo: ${obj}
+Idea / Referencias:
+${idea}
+
+━━━━━━━━━━━━━━━━━━━
+🎚 SERVICIOS
+━━━━━━━━━━━━━━━━━━━
+${servLines}
+Canciones: ${songs}${disc<1?' ('+Math.round((1-disc)*100)+'% dto aplicado)':''}
+
+━━━━━━━━━━━━━━━━━━━
+📅 RESERVA
+━━━━━━━━━━━━━━━━━━━
+Fecha preferida: ${fechaFmt}${hora?' · '+hora:''}
+Forma de pago reserva: ${pagoL[state.pagoMethod]||'Por confirmar'}
+Tiempo estimado proceso: 10-15 días lab.
+
+━━━━━━━━━━━━━━━━━━━
+💰 PRESUPUESTO
+━━━━━━━━━━━━━━━━━━━
+Total: ${total}€
+Reserva (50%): ${senal}€
+Resto al entregar: ${senal}€${total>=200?'\nOpción fraccionado: '+Math.round(total*0.25)+'€ + '+Math.round(total*0.25)+'€':''}
+
+¡Quiero arrancar mi proyecto en Singular Studio! 🔥`;
+
+  window.open('https://wa.me/'+JOSE+'?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
